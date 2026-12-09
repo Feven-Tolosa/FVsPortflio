@@ -1,6 +1,20 @@
 import { NextResponse } from 'next/server'
 import { readProjects, writeProjects, isAuthorized, type Project } from '@/lib/projects'
 
+function normalizeImagePath(value: string): string {
+  const raw = String(value || '').trim()
+  if (!raw) return raw
+  const img = raw.split('\\').join('/')
+  if (img.startsWith('http://') || img.startsWith('https://')) return img
+  if (img.startsWith('/')) return img
+  const lower = img.toLowerCase()
+  const idx = lower.lastIndexOf('/images/')
+  if (idx !== -1) return img.slice(idx)
+  if (lower.startsWith('images/')) return '/' + img
+  if (lower.startsWith('public/')) return '/' + img.slice('public/'.length)
+  return '/' + img
+}
+
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
@@ -41,7 +55,7 @@ export async function POST(req: Request) {
       id: `${slug}-${Date.now()}`,
       title,
       description,
-      image,
+      image: normalizeImagePath(image),
       link,
       tags: Array.isArray(tags) ? tags : [],
       category: category || 'web',
@@ -88,7 +102,7 @@ export async function PUT(req: Request) {
       ...projects[index],
       title,
       description,
-      image,
+      image: normalizeImagePath(image),
       link,
       tags: Array.isArray(tags) ? tags : [],
       category: category || 'web',
