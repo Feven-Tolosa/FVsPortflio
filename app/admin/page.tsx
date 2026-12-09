@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import {
   Lock,
@@ -13,6 +13,7 @@ import {
   X,
   LogOut,
   ExternalLink,
+  Upload,
 } from 'lucide-react'
 import type { Project } from '@/lib/projects'
 
@@ -34,6 +35,8 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false)
   const [loadingList, setLoadingList] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [uploadingImage, setUploadingImage] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [form, setForm] = useState(emptyForm)
 
@@ -84,6 +87,34 @@ export default function AdminPage() {
   function resetForm() {
     setForm(emptyForm)
     setEditingId(null)
+    if (fileInputRef.current) fileInputRef.current.value = ''
+  }
+
+  async function handleImageUpload(file: File) {
+    setMessage(null)
+    setUploadingImage(true)
+    try {
+      const fd = new FormData()
+      fd.append('file', file)
+      const res = await fetch('/api/projects/upload', {
+        method: 'POST',
+        headers: { 'x-admin-password': password },
+        body: fd,
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(
+          res.status === 401 ? 'Wrong password' : data.error || `Upload failed (HTTP ${res.status})`,
+        )
+      }
+      setForm((prev) => ({ ...prev, image: data.url as string }))
+      setMessage({ type: 'success', text: 'Image uploaded' })
+    } catch (err) {
+      setMessage({ type: 'error', text: err instanceof Error ? err.message : 'Image upload failed' })
+    } finally {
+      setUploadingImage(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
   }
 
   function handleLogout() {
@@ -313,14 +344,59 @@ export default function AdminPage() {
                     className='input-glass w-full rounded-xl px-4 py-3 resize-none'
                     required
                   />
-                  <input
-                    type='text'
-                    value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    placeholder='Image path (/images/my.png) or full URL *'
-                    className='input-glass w-full rounded-xl px-4 py-3'
-                    required
-                  />
+                  <div>
+                    <label className='block text-sm text-[var(--text-secondary)] mb-2'>
+                      Project image *
+                    </label>
+                    <div className='flex gap-2'>
+                      <input
+                        type='text'
+                        value={form.image}
+                        onChange={(e) => setForm({ ...form, image: e.target.value })}
+                        placeholder='Upload an image or paste a path/URL'
+                        className='input-glass w-full rounded-xl px-4 py-3'
+                        required
+                      />
+                      <input
+                        ref={fileInputRef}
+                        type='file'
+                        accept='image/*'
+                        className='hidden'
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) void handleImageUpload(file)
+                        }}
+                      />
+                      <button
+                        type='button'
+                        onClick={() => fileInputRef.current?.click()}
+                        disabled={uploadingImage}
+                        className='inline-flex items-center gap-2 rounded-xl border border-[var(--border-glass)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)] transition-colors disabled:opacity-60 shrink-0'
+                      >
+                        {uploadingImage ? (
+                          <Loader2 size={16} className='animate-spin' />
+                        ) : (
+                          <Upload size={16} />
+                        )}
+                        {uploadingImage ? 'Uploading...' : 'Upload'}
+                      </button>
+                    </div>
+                    {form.image && (
+                      <div className='mt-3 relative w-full h-40 rounded-xl overflow-hidden border border-[var(--border-glass)] bg-[var(--bg-secondary)]'>
+                        <Image
+                          src={form.image}
+                          alt='Project image preview'
+                          fill
+                          sizes='420px'
+                          className='object-cover'
+                          unoptimized
+                        />
+                      </div>
+                    )}
+                    <p className='mt-2 text-xs text-[var(--text-secondary)]'>
+                      Use Upload for local images (recommended), or enter a path like /images/my.png.
+                    </p>
+                  </div>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
