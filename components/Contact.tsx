@@ -59,7 +59,7 @@ export default function Contact() {
 
   const contactInfo = [
     { icon: Mail, value: 'feventolosa14@gmail.com', href: 'mailto:feventolosa14@gmail.com' },
-    { icon: Phone, value: '+251 939 733 939', href: 'tel:+251939733939' },
+    { icon: Send, value: '@Mercy_fev', href: 'https://t.me/Mercy_fev' },
     { icon: MapPin, value: 'Addis Ababa, Ethiopia', href: null },
   ]
 

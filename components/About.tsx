@@ -8,8 +8,9 @@ export default function About() {
     { label: 'Name', value: 'Feven Tolosa', icon: User },
     { label: 'Location', value: 'Addis Ababa, Ethiopia', icon: MapPin },
     { label: 'Email', value: 'feventolosa14@gmail.com', icon: Mail },
-    { label: 'Phone', value: '+251-939-733-939', icon: Phone },
+    { label: 'Telegram', value: '@Mercy_fev', icon: User },
   ]
+
 
   return (
     <section id='about' className='section-padding relative overflow-hidden'>
