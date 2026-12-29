@@ -53,15 +53,28 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p className='text-[var(--text-secondary)] text-sm mb-5 leading-relaxed line-clamp-2'>
           {project.description}
         </p>
-        <a
-          href={project.link}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='inline-flex items-center gap-2 text-sm font-medium gradient-text hover:opacity-80 transition-opacity'
-        >
-          View Project
-          <ExternalLink size={14} />
-        </a>
+        <div className='flex items-center gap-5 flex-wrap'>
+          <a
+            href={project.link}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-flex items-center gap-2 text-sm font-medium gradient-text hover:opacity-80 transition-opacity'
+          >
+            View Project
+            <ExternalLink size={14} />
+          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors'
+            >
+              <Github size={14} />
+              GitHub
+            </a>
+          )}
+        </div>
       </div>
     </motion.div>
   )

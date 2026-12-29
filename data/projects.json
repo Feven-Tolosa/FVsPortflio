@@ -1,4 +1,19 @@
-[
+[ 
+  {
+    "id": "interviewloop",
+    "title": "InterviewLoop_AI_Interview_Marketplace",
+    "description": "Contributed on AI-powered interview marketplace connecting candidates with interviewers for real-time interviews, scheduling, video calls, and AI-generated performance feedback.",
+    "image": "/images/interviewloop.png",
+    "link": "https://interview-loop-ai-interview-marketp.vercel.app/",
+    "tags": [
+      "Next.js",
+      "Stream Video",
+      "Clerk",
+      "Google Gemini"
+    ],
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa/InterviewLoop_AI_Interview_Marketplace"
+  },
   {
     "id": "selam-markets",
     "title": "Selam Markets",
@@ -10,7 +25,8 @@
       "Supabase",
       "Tailwind"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa/Selam_Market"
   },
   {
     "id": "security-system",
@@ -23,7 +39,8 @@
       "React",
       "Tailwind"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa/Security_System"
   },
   {
     "id": "ethiogard",
@@ -36,7 +53,8 @@
       "Tailwind",
       "React"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa?page=2&tab=repositories"
   },
   {
     "id": "apple-clone",
@@ -49,7 +67,8 @@
       "CSS",
       "JavaScript"
     ],
-    "category": "clone"
+    "category": "clone",
+    "github":  "https://github.com/Feven-Tolosa?page=2&tab=repositories"
   },
   {
     "id": "netflix-clone",
@@ -62,7 +81,8 @@
       "Firebase",
       "API"
     ],
-    "category": "clone"
+    "category": "clone",
+    "github":  "https://github.com/Feven-Tolosa?page=2&tab=repositories"
   },
   {
     "id": "mercy-photography",
@@ -75,7 +95,8 @@
       "HTML",
       "CSS"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa?page=2&tab=repositories"
   },
   {
     "id": "f3n-shopping",
@@ -88,7 +109,8 @@
       "Node.js",
       "MongoDB"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  ""
   },
   {
     "id": "influencer-market",
@@ -101,7 +123,8 @@
       "React",
       "Tailwind"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa?page=2&tab=repositories"
   },
   {
     "id": "juscdc-platform",
@@ -114,6 +137,22 @@
       "Supabase",
       "Tailwind"
     ],
-    "category": "web"
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa/juscdc-platform"
+  },
+   {
+    "id": "julsa-platform",
+    "title": "JULSA_Faculty_of_Law",
+    "description": "Jimma University Law Students' Association is a student-led community dedicated to academic excellence, practical legal skills, leadership, professional development, advocacy, and meaningful engagement with society.",
+    "image": "/images/julsa.png",
+    "link": "https://julsa.vercel.app/",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "Tailwind"
+    ],
+    "category": "web",
+    "github":  "https://github.com/Feven-Tolosa/JULSA_Faculty_of_Law"
   }
+
 ]

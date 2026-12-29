@@ -22,6 +22,7 @@ const emptyForm = {
   description: '',
   image: '',
   link: '',
+  github: '',
   tags: '',
   category: 'web',
 }
@@ -146,6 +147,7 @@ export default function AdminPage() {
       description: project.description,
       image: project.image,
       link: project.link,
+      github: project.github || '',
       tags: project.tags.join(', '),
       category: project.category,
     })
@@ -335,6 +337,13 @@ export default function AdminPage() {
                     placeholder='Live URL (https://...) *'
                     className='input-glass w-full rounded-xl px-4 py-3'
                     required
+                  />
+                  <input
+                    type='url'
+                    value={form.github}
+                    onChange={(e) => setForm({ ...form, github: e.target.value })}
+                    placeholder='GitHub URL (https://...)'
+                    className='input-glass w-full rounded-xl px-4 py-3'
                   />
                   <textarea
                     value={form.description}

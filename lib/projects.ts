@@ -10,6 +10,7 @@ export interface Project {
   link: string
   tags: string[]
   category: string
+  github: string
 }
 
 const BLOB_PATH = 'projects.json'

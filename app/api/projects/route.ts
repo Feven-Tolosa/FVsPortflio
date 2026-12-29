@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { title, description, image, link, tags, category } = await req.json()
+    const { title, description, image, link, tags, category, github } = await req.json()
 
     if (!title || !description || !image || !link) {
       return NextResponse.json(
@@ -59,6 +59,7 @@ export async function POST(req: Request) {
       link,
       tags: Array.isArray(tags) ? tags : [],
       category: category || 'web',
+      github: typeof github === 'string' ? github.trim() : '',
     }
 
     projects.unshift(newProject)
@@ -82,7 +83,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Missing id' }, { status: 400 })
     }
 
-    const { title, description, image, link, tags, category } = await req.json()
+    const { title, description, image, link, tags, category, github } = await req.json()
 
     if (!title || !description || !image || !link) {
       return NextResponse.json(
@@ -106,6 +107,7 @@ export async function PUT(req: Request) {
       link,
       tags: Array.isArray(tags) ? tags : [],
       category: category || 'web',
+      github: typeof github === 'string' ? github.trim() : projects[index].github || '',
     }
 
     projects[index] = updated
