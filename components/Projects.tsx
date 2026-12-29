@@ -63,17 +63,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             View Project
             <ExternalLink size={14} />
           </a>
-          {project.github && (
-            <a
+          <a
               href={project.github}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors'
-            >
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-flex items-center gap-2 text-sm font-medium gradient-text hover:opacity-80 transition-opacity'
+          >
+              Github
               <Github size={14} />
-              GitHub
             </a>
-          )}
+          
         </div>
       </div>
     </motion.div>
